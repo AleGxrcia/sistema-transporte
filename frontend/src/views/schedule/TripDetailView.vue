@@ -5,7 +5,7 @@ import { useRequestsStore } from '@/stores/requests.store'
 import { VehiclesService } from '@/services/vehicles.service'
 import { driverApi } from '@/services/drivers.service'
 import { formatDate, getInitials } from '@/utils/formatters'
-import { getLicenseCategoryLabel } from '@/utils/license'
+import { getLicenseCategoryLabel } from '@/utils/enumLabels'
 import AppBadge from '@/components/ui/AppBadge.vue'
 import AppBreadcrumb from '@/components/ui/AppBreadcrumb.vue'
 
