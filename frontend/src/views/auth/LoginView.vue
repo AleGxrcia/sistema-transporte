@@ -3,7 +3,8 @@
     <div class="auth-card">
 
       <div class="auth-logo">
-        <img src="/logo.png" alt="FleetPro" class="logo-img" />
+        <img src="/logo.svg" alt="Sistema de Transporte" class="logo-img" />
+        <span class="auth-brand">Sistema de Transporte</span>
       </div>
 
       <h1 class="auth-title">Bienvenido</h1>
@@ -104,10 +105,9 @@ async function handleLogin() {
 }
 
 .logo-img {
-  height: 100px;
+  height: 56px;
   width: auto;
   object-fit: contain;
-  mix-blend-mode: multiply; /* elimina el fondo gris del logo */
 }
 
 .auth-title {

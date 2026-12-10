@@ -3,8 +3,8 @@
 
     <!-- Logo -->
     <div class="sidebar-logo">
-      <img v-if="!isCollapsed" src="/logo2.png" alt="TransFleet" class="logo-full" />
-      <img v-else src="/logo2.png" alt="TransFleet" class="logo-mini" />
+      <img src="/logo.svg" alt="Sistema de Transporte" class="logo-mark" />
+      <span v-if="!isCollapsed" class="logo-text">Sistema de Transporte</span>
     </div>
 
     <!-- Botón para colapsar -->
@@ -199,22 +199,30 @@ const userInitials = computed(() => {
   padding: 1.25rem 1rem 0.75rem;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
   min-height: 72px;
 }
 
-.logo-full {
-  height: 48px;
-  width: auto;
-  object-fit: contain;
-  mix-blend-mode: lighten;
+.sidebar.collapsed .sidebar-logo {
+  justify-content: center;
+  padding-inline: 0;
 }
 
-.logo-mini {
-  height: 32px;
+.logo-mark {
   width: 32px;
-  object-fit: contain;
-  mix-blend-mode: lighten;
+  height: 32px;
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px var(--sidebar-border);
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
 }
 
 /* Botón colapsar */

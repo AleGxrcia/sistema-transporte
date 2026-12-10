@@ -3,7 +3,8 @@
     <div class="auth-card">
 
       <div class="auth-logo">
-        <img src="/logo.png" alt="FleetPro" class="logo-img" />
+        <img src="/logo.svg" alt="Sistema de Transporte" class="logo-img" />
+        <span class="auth-brand">Sistema de Transporte</span>
       </div>
 
       <h1 class="auth-title">Confirmar cuenta</h1>
@@ -76,7 +77,7 @@ onMounted(async () => {
 .auth-logo { display: flex; justify-content: center; }
 
 .logo-img {
-  height: 80px;
+  height: 56px;
   width: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
