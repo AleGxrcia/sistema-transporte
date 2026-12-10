@@ -53,14 +53,19 @@ En muchas empresas, pedir un vehículo para un viaje de trabajo se gestiona por 
       <p><b>Mantenimiento preventivo</b><br/>Programación de servicios, alertas por vencimiento e historial con costos por taller.</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/reports.png" alt="Reportes" />
+      <p><b>Reportes y estadísticas</b><br/>KPIs mensuales, tendencias por área, conductor y vehículo, con exportación a PDF y Excel.</p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/login.png" alt="Inicio de sesión" />
+      <p><b>Acceso seguro por roles</b><br/>JWT con <i>refresh tokens</i>, confirmación de cuenta y recuperación de contraseña por correo.</p>
+    </td>
+  </tr>
 </table>
 
-<div align="center">
-  <img src="docs/screenshots/reports.png" alt="Reportes" width="100%" />
-  <p><b>Reportes y estadísticas</b> — KPIs mensuales, tendencias y exportación a <b>PDF</b> y <b>Excel</b>.</p>
-</div>
-
-**Además:** autenticación JWT con *refresh tokens*, tres roles (Administrador, Supervisor, Operador) con permisos por módulo, confirmación de cuenta y recuperación de contraseña por correo, alertas de licencias por vencer y archivado de registros (*soft delete*).
+**Además:** tres roles (Administrador, Supervisor y Operador) con permisos por módulo, alertas de licencias por vencer y archivado de registros con opción de restaurarlos (*soft delete*).
 
 ## Arquitectura
 
