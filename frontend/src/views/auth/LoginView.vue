@@ -1,11 +1,6 @@
 <template>
-  <div class="auth-page">
+  <AuthLayout>
     <div class="auth-card">
-
-      <div class="auth-logo">
-        <img src="/logo.svg" alt="Sistema de Transporte" class="logo-img" />
-        <span class="auth-brand">Sistema de Transporte</span>
-      </div>
 
       <h1 class="auth-title">Bienvenido</h1>
       <p class="auth-subtitle">Inicia sesión con tus credenciales</p>
@@ -13,7 +8,7 @@
       <form @submit.prevent="handleLogin" class="auth-form">
 
         <div class="form-group">
-          <label class="form-label">Correo Electronico</label>
+          <label class="form-label">Correo electrónico</label>
           <div class="input-field">
             <span class="field-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
@@ -26,7 +21,7 @@
               v-model="form.email"
               type="email"
               class="field-input"
-              placeholder="ejemplo@aduanas.gob.do"
+              placeholder="nombre@empresa.com"
               required
             />
           </div>
@@ -43,14 +38,15 @@
         <p v-if="error" class="error-msg">{{ error }}</p>
 
         <button type="submit" class="btn-primary" :disabled="loading">
-          {{ loading ? 'Cargando...' : 'Iniciar Sesión' }}
+          {{ loading ? 'Cargando...' : 'Iniciar sesión' }}
         </button>
       </form>
     </div>
-  </div>
+  </AuthLayout>
 </template>
 
 <script setup>
+import AuthLayout from '@/components/layout/AuthLayout.vue'
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuth } from '@/composables/useAuth'
@@ -81,33 +77,13 @@ async function handleLogin() {
 
 * { font-family: 'Inter', sans-serif; }
 
-.auth-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--bg);
-}
-
 .auth-card {
   background: var(--white);
   border-radius: 16px;
-  padding: 2rem 2rem 2rem;
+  padding: 2.5rem 2.25rem;
   width: 100%;
-  max-width: 380px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-}
-
-.auth-logo {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 1.25rem;
-}
-
-.logo-img {
-  height: 56px;
-  width: auto;
-  object-fit: contain;
+  max-width: 400px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 12px 32px rgba(17, 24, 39, 0.08);
 }
 
 .auth-title {
@@ -227,8 +203,7 @@ async function handleLogin() {
 }
 
 .btn-primary {
-  width: 50%;
-  margin: 0 auto;
+  width: 100%;
   padding: 0.75rem;
   background: var(--blue);
   color: var(--white);

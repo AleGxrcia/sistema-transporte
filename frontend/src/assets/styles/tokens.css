@@ -1,6 +1,7 @@
 :root {
   /* Marca */
   --navy: #121a2d;
+  --font-brand: "Manrope", "Inter", sans-serif;
   --navy-hover: #1c2640;
   --navy-active: #243050;
   --blue: #3b82f6;
