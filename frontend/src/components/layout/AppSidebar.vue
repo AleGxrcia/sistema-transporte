@@ -4,7 +4,10 @@
     <!-- Logo -->
     <div class="sidebar-logo">
       <img src="/logo.svg" alt="Sistema de Transporte" class="logo-mark" />
-      <span v-if="!isCollapsed" class="logo-text">Sistema de Transporte</span>
+      <div v-if="!isCollapsed" class="logo-text">
+        <span class="logo-name">Transporte</span>
+        <span class="logo-tagline">Sistema de gestión</span>
+      </div>
     </div>
 
     <!-- Botón para colapsar -->
@@ -196,33 +199,51 @@ const userInitials = computed(() => {
 
 /* Logo */
 .sidebar-logo {
-  padding: 1.25rem 1rem 0.75rem;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 0.65rem;
-  min-height: 72px;
+  gap: 0.75rem;
+  min-height: 80px;
+  margin: 0 0.75rem 0.5rem;
+  padding: 1.25rem 0.5rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .sidebar.collapsed .sidebar-logo {
   justify-content: center;
+  margin-inline: 0.5rem;
   padding-inline: 0;
 }
 
 .logo-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  box-shadow: 0 0 0 1px var(--sidebar-border);
+  width: 38px;
+  height: 38px;
   flex-shrink: 0;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 6px 18px rgba(52, 211, 153, 0.18);
 }
 
 .logo-text {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  color: #fff;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
   white-space: nowrap;
+}
+
+.logo-name {
+  font-family: var(--font-brand);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.logo-tagline {
+  margin-top: 4px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mint-accent);
 }
 
 /* Botón colapsar */

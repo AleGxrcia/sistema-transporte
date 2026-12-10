@@ -1,11 +1,6 @@
 <template>
-  <div class="auth-page">
+  <AuthLayout>
     <div class="auth-card">
-
-      <div class="auth-logo">
-        <img src="/logo.svg" alt="Sistema de Transporte" class="logo-img" />
-        <span class="auth-brand">Sistema de Transporte</span>
-      </div>
 
       <h1 class="auth-title">Confirmar cuenta</h1>
 
@@ -17,10 +12,11 @@
         Ir a iniciar sesión
       </button>
     </div>
-  </div>
+  </AuthLayout>
 </template>
 
 <script setup>
+import AuthLayout from '@/components/layout/AuthLayout.vue'
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AuthService from '@/services/auth.service.js'
@@ -53,34 +49,17 @@ onMounted(async () => {
 
 * { font-family: 'Inter', sans-serif; }
 
-.auth-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--bg);
-}
-
 .auth-card {
   background: var(--white);
   border-radius: 16px;
-  padding: 2rem;
+  padding: 2.5rem 2.25rem;
   width: 100%;
-  max-width: 380px;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  max-width: 400px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 12px 32px rgba(17, 24, 39, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-}
-
-.auth-logo { display: flex; justify-content: center; }
-
-.logo-img {
-  height: 56px;
-  width: auto;
-  object-fit: contain;
-  mix-blend-mode: multiply;
 }
 
 .auth-title {
