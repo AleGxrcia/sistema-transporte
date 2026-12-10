@@ -200,8 +200,8 @@ const router = createRouter({
 
 router.beforeEach(async (to, _from) => {
   document.title = to.meta.title
-    ? `${to.meta.title} — TransFleet`
-    : 'TransFleet'
+    ? `${to.meta.title} — Sistema de Transporte`
+    : 'Sistema de Transporte'
 
   const authStore = useAuthStore()
 

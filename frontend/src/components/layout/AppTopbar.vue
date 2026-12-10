@@ -120,7 +120,7 @@ watch(
   () => route.path,
   (path) => {
     const section = TITLES[path]
-    document.title = section ? `${section} · TransFleet` : 'TransFleet'
+    document.title = section ? `${section} · Sistema de Transporte` : 'Sistema de Transporte'
   },
   { immediate: true }
 )
