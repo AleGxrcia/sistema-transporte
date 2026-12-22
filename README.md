@@ -67,6 +67,8 @@ En muchas empresas, pedir un vehículo para un viaje de trabajo se gestiona por 
 
 **Además:** tres roles (Administrador, Supervisor y Operador) con permisos por módulo, alertas de licencias por vencer y archivado de registros con opción de restaurarlos (*soft delete*).
 
+<sub>Las capturas usan datos de ejemplo.</sub>
+
 ## Arquitectura
 
 El backend sigue **Clean Architecture** con un dominio rico (**DDD**) y **CQRS** mediante MediatR:
@@ -93,25 +95,86 @@ El frontend es una SPA en **Vue 3** (Composition API) organizada en vistas, comp
 
 ## Ejecutar en local
 
-**Requisitos:** .NET 8 SDK, Node.js 20+, Docker.
+**Requisitos:** .NET 8 SDK, Node.js 20.19+ (o 22.12+) y Docker.
+
+### 1. Base de datos
 
 ```bash
-# 1. Base de datos
-cd backend && docker compose up -d
-
-# 2. API  (configura ConnectionStrings y JwtSettings en appsettings.Development.json)
-dotnet run --project src/TransportSystem.WebApi
-
-# 3. Frontend  (VITE_API_BASE_URL en frontend/.env apuntando a la API)
-cd ../frontend && npm install && npm run dev
+cd backend
+docker compose up -d
 ```
 
-Al iniciar, la API crea los roles y usuarios de prueba. La documentación de los endpoints está disponible en `/swagger`.
+### 2. Configuración de la API
+
+Crea `backend/src/TransportSystem.WebApi/appsettings.Development.json`. Git lo ignora, así que tus claves no se suben:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=localhost,1433;Database=TransportSystem;User Id=sa;Password=<la de docker-compose.yml>;TrustServerCertificate=True",
+    "IdentityConnection": "Server=localhost,1433;Database=TransportSystem;User Id=sa;Password=<la de docker-compose.yml>;TrustServerCertificate=True"
+  },
+  "JwtSettings": {
+    "Key": "<una clave aleatoria de 32 caracteres o más>",
+    "Issuer": "TransportSystem",
+    "Audience": "TransportSystemClient",
+    "DurationInMinutes": 60
+  },
+  "Client": {
+    "BaseUrl": "http://localhost:5173"
+  }
+}
+```
+
+### 3. Migraciones y arranque
+
+La API no crea las tablas sola. Hay dos contextos: uno para el negocio y otro para usuarios y roles.
+
+```bash
+# desde backend/
+dotnet tool install --global dotnet-ef --version "8.*"
+
+dotnet ef database update --context ApplicationContext \
+  --project src/TransportSystem.Infrastructure.Persistence \
+  --startup-project src/TransportSystem.WebApi
+
+dotnet ef database update --context IdentityContext \
+  --project src/TransportSystem.Infrastructure.Identity \
+  --startup-project src/TransportSystem.WebApi
+
+dotnet run --project src/TransportSystem.WebApi
+```
+
+La API queda en `http://localhost:5108` y la documentación de los endpoints en `http://localhost:5108/swagger`.
+
+### 4. Frontend
+
+```bash
+cd frontend
+cp .env.example .env.development
+npm install
+npm run dev
+```
+
+### Usuarios de prueba
+
+Se crean al iniciar la API, solo en el entorno de desarrollo:
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Administrador | `admin@transport.com` | `Admin123!` |
+| Supervisor | `supervisor@transport.com` | `Superv123!` |
+| Operador | `operador@transport.com` | `Oper123!` |
+
+## Equipo
+
+- **Alejandro García** ([@AleGxrcia](https://github.com/AleGxrcia)): todo el backend (dominio, API, persistencia y autenticación) y parte del frontend.
+- **Loreanny** ([@loreanny0112](https://github.com/loreanny0112)): vistas, componentes y navegación del frontend.
 
 ---
 
 <div align="center">
 
-Desarrollado por **Alejandro García** · [GitHub](https://github.com/AleGxrcia)
+Desarrollado por **Alejandro García** y **Loreanny**
 
 </div>
