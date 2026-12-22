@@ -508,7 +508,7 @@ function openTrip(a) {
 /* ===== Vista MES ===== */
 .ag-month-layout {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 16px;
   align-items: start;
 }
@@ -526,7 +526,7 @@ function openTrip(a) {
 .ag-month-daynames,
 .ag-month-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
 }
 .ag-month-daynames {
