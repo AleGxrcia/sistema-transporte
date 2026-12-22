@@ -56,7 +56,7 @@
 
         <!-- Viajes por mes -->
         <div class="card">
-          <div class="card-title">VIAJES POR MES</div>
+          <div class="card-title">VIAJES COMPLETADOS POR MES</div>
           <div class="bar-chart">
             <div v-for="mes in summary.tripsByMonth" :key="`${mes.year}-${mes.month}`" class="bar-col">
               <div class="bar-track">
