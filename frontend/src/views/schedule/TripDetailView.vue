@@ -5,7 +5,7 @@ import { useRequestsStore } from '@/stores/requests.store'
 import { VehiclesService } from '@/services/vehicles.service'
 import { driverApi } from '@/services/drivers.service'
 import { formatDate, getInitials } from '@/utils/formatters'
-import { getLicenseCategoryLabel } from '@/utils/enumLabels'
+import { getLicenseCategoryLabel, getVehicleTypeLabel } from '@/utils/enumLabels'
 import AppBadge from '@/components/ui/AppBadge.vue'
 import AppBreadcrumb from '@/components/ui/AppBreadcrumb.vue'
 
@@ -13,8 +13,8 @@ const props = defineProps({ id: { type: String, required: true } })
 
 const store = useRequestsStore()
 
-// La DGA opera siempre desde su sede; el backend no modela un origen por viaje.
-const INSTITUTIONAL_ORIGIN = 'DGA – Sede central'
+// Los viajes salen siempre de la sede; el backend no modela un origen por viaje.
+const INSTITUTIONAL_ORIGIN = 'Sede central'
 
 const request = computed(() => store.currentRequest)
 const isLoading = computed(() => store.isLoadingDetail)
@@ -120,7 +120,7 @@ const breadcrumbItems = computed(() => [
             <div class="resource-block-icon"><Truck :size="20" /></div>
             <div>
               <div class="resource-block-name mono">{{ vehicle.licensePlate }} — {{ vehicle.brand }} {{ vehicle.model }}</div>
-              <div class="resource-block-sub">{{ vehicle.type }} · {{ vehicle.capacity }} pasajeros</div>
+              <div class="resource-block-sub">{{ getVehicleTypeLabel(vehicle.type) }} · {{ vehicle.capacity }} pasajeros</div>
             </div>
           </div>
           <div v-else class="resource-block-empty">

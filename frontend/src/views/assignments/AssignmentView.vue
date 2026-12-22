@@ -11,6 +11,7 @@ import { VehiclesService } from '@/services/vehicles.service'
 import { driverApi } from '@/services/drivers.service'
 import { getErrorMessage } from '@/utils/apiError'
 import { formatDate, getInitials } from '@/utils/formatters'
+import { getLicenseCategoryLabel, getVehicleTypeLabel } from '@/utils/enumLabels'
 import AppBadge from '@/components/ui/AppBadge.vue'
 import ConfirmModal from '@/components/modals/ModalConfirm.vue'
 
@@ -79,7 +80,7 @@ const filteredVehicles = computed(() => {
   const q = vehicleSearch.value.trim().toLowerCase()
   if (!q) return allVehicles.value
   return allVehicles.value.filter((v) =>
-    `${v.licensePlate} ${v.brand} ${v.model} ${v.type}`.toLowerCase().includes(q)
+    `${v.licensePlate} ${v.brand} ${v.model} ${getVehicleTypeLabel(v.type)}`.toLowerCase().includes(q)
   )
 })
 
@@ -87,7 +88,7 @@ const filteredDrivers = computed(() => {
   const q = driverSearch.value.trim().toLowerCase()
   if (!q) return allDrivers.value
   return allDrivers.value.filter((d) =>
-    `${d.firstName} ${d.lastName} ${d.licenseType}`.toLowerCase().includes(q)
+    `${d.firstName} ${d.lastName} ${getLicenseCategoryLabel(d.licenseType)}`.toLowerCase().includes(q)
   )
 })
 
@@ -227,7 +228,7 @@ const scheduleLabel = computed(() => {
                 <div class="resource-icon"><Truck :size="20" /></div>
                 <div class="resource-body">
                   <div class="resource-name mono">{{ v.licensePlate }}</div>
-                  <div class="resource-meta">{{ v.brand }} {{ v.model }} · {{ v.type }} · {{ v.capacity }} pas.</div>
+                  <div class="resource-meta">{{ v.brand }} {{ v.model }} · {{ getVehicleTypeLabel(v.type) }} · {{ v.capacity }} pas.</div>
                 </div>
                 <span v-if="v.capacity === request.passengerCount" class="warn-tag">
                   <AlertTriangle :size="11" /> Sin margen
@@ -268,7 +269,7 @@ const scheduleLabel = computed(() => {
                 <div class="resource-avatar">{{ getInitials(d.firstName, d.lastName) }}</div>
                 <div class="resource-body">
                   <div class="resource-name">{{ d.firstName }} {{ d.lastName }}</div>
-                  <div class="resource-meta">Lic. {{ d.licenseType }} · vence {{ formatDate(d.licenseExpirationDate) }}</div>
+                  <div class="resource-meta">{{ getLicenseCategoryLabel(d.licenseType) }} · vence {{ formatDate(d.licenseExpirationDate) }}</div>
                 </div>
                 <span v-if="driverWarning(d)" class="warn-tag"><AlertTriangle :size="11" /> {{ driverWarning(d) }}</span>
                 <span v-if="selectedDriverId === d.id" class="check-badge"><Check :size="12" /></span>
