@@ -38,14 +38,21 @@ namespace TransportSystem.Core.Application.Features.Transportation.Queries.GetDa
 
             var today = DateTime.UtcNow.Date;
 
-            var maintenanceAlerts = vehiclesWithUpcomingMaintenance.Select(v =>
-            {
-                var nextDate = v.MaintenanceRecords
-                    .Where(m => m.NextMaintenanceDateScheduled.HasValue && !m.IsClosed)
-                    .Min(m => m.NextMaintenanceDateScheduled!.Value);
-
-                return $"{v.Brand} {v.Model} ({v.LicensePlate.Value}) - próximo mantenimiento: {nextDate:dd/MM/yyyy}";
-            }).ToList();
+            var maintenanceAlerts = vehiclesWithUpcomingMaintenance
+                .Select(v => new
+                {
+                    Vehicle = v,
+                    NextDate = v.MaintenanceRecords
+                        .Where(m => m.NextMaintenanceDateScheduled.HasValue && !m.IsClosed)
+                        .Select(m => m.NextMaintenanceDateScheduled!.Value)
+                        .Concat(v.ScheduledMaintenances
+                            .Where(s => s.IsPending)
+                            .Select(s => s.ScheduledDate))
+                        .Min()
+                })
+                .OrderBy(x => x.NextDate)
+                .Select(x => $"{x.Vehicle.Brand} {x.Vehicle.Model} ({x.Vehicle.LicensePlate.Value}) - próximo mantenimiento: {x.NextDate:dd/MM/yyyy}")
+                .ToList();
 
             var licenseAlerts = driversWithExpiringLicense
                 .Select(d => $"{d.FirstName} {d.LastName} - licencia vence: {d.License.ExpirationDate:dd/MM/yyyy}")

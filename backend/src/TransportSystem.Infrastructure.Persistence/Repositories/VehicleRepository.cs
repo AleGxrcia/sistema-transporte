@@ -90,10 +90,15 @@ namespace TransportSystem.Infrastructure.Persistence.Repositories
 
             return await _dbcontext.Vehicles
                 .Include(v => v.MaintenanceRecords)
-                .Where(v => !v.IsDeleted && v.MaintenanceRecords.Any(m =>
-                    m.NextMaintenanceDateScheduled.HasValue &&
-                    m.ActualExitDate == null &&
-                    m.NextMaintenanceDateScheduled.Value <= thresholdDate))
+                .Include(v => v.ScheduledMaintenances)
+                .Where(v => !v.IsDeleted && (
+                    v.MaintenanceRecords.Any(m =>
+                        m.NextMaintenanceDateScheduled.HasValue &&
+                        m.ActualExitDate == null &&
+                        m.NextMaintenanceDateScheduled.Value <= thresholdDate) ||
+                    v.ScheduledMaintenances.Any(s =>
+                        s.Status == ScheduledMaintenanceStatus.Pending &&
+                        s.ScheduledDate <= thresholdDate)))
                 .AsNoTracking()
                 .ToListAsync(cancellationToken);
         }
